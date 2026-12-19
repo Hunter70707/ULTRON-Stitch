@@ -1,0 +1,102 @@
+[
+ {
+  "id": "home_command_center",
+  "title": "Home Command Center"
+ },
+ {
+  "id": "ai_chat",
+  "title": "Ai Chat"
+ },
+ {
+  "id": "voice_assistant",
+  "title": "Voice Assistant"
+ },
+ {
+  "id": "command_center",
+  "title": "Command Center"
+ },
+ {
+  "id": "ai_agents",
+  "title": "Ai Agents"
+ },
+ {
+  "id": "model_center",
+  "title": "Model Center"
+ },
+ {
+  "id": "research_studio",
+  "title": "Research Studio"
+ },
+ {
+  "id": "knowledge_base",
+  "title": "Knowledge Base"
+ },
+ {
+  "id": "computer_control",
+  "title": "Computer Control"
+ },
+ {
+  "id": "browser",
+  "title": "Browser"
+ },
+ {
+  "id": "file_manager",
+  "title": "File Manager"
+ },
+ {
+  "id": "developer_studio",
+  "title": "Developer Studio"
+ },
+ {
+  "id": "workflow_builder",
+  "title": "Workflow Builder"
+ },
+ {
+  "id": "automation_center",
+  "title": "Automation Center"
+ },
+ {
+  "id": "integrations",
+  "title": "Integrations"
+ },
+ {
+  "id": "projects_tasks",
+  "title": "Projects Tasks"
+ },
+ {
+  "id": "memory_center",
+  "title": "Memory Center"
+ },
+ {
+  "id": "task_history",
+  "title": "Task History"
+ },
+ {
+  "id": "notifications",
+  "title": "Notifications"
+ },
+ {
+  "id": "system_monitor",
+  "title": "System Monitor"
+ },
+ {
+  "id": "security_center",
+  "title": "Security Center"
+ },
+ {
+  "id": "api_free_usage",
+  "title": "Api Free Usage"
+ },
+ {
+  "id": "authentication",
+  "title": "Authentication"
+ },
+ {
+  "id": "floating_assistant",
+  "title": "Floating Assistant"
+ },
+ {
+  "id": "settings",
+  "title": "Settings"
+ }
+]
