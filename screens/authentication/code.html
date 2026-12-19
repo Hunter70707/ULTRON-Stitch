@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ULTRON — Authentication</title>
+  <script src="../../assets/tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#050914',
+        'on-background': '#F1F5F9',
+        'surface': '#081022',
+        'surface-dim': '#040711',
+        'surface-bright': '#132444',
+        'surface-container-lowest': '#040814',
+        'surface-container-low': '#0B162C',
+        'surface-container': '#0E1C36',
+        'surface-container-high': '#132444',
+        'surface-container-highest': '#1A2E54',
+        'on-surface': '#F1F5F9',
+        'surface-variant': '#1A2E54',
+        'on-surface-variant': '#A8B8D8',
+        'primary': '#00D4FF',
+        'on-primary': '#001B26',
+        'primary-container': '#004D6B',
+        'on-primary-container': '#B4EBFF',
+        'secondary': '#A78BFA',
+        'on-secondary': '#1E0B4B',
+        'secondary-container': '#3B1E7A',
+        'on-secondary-container': '#EDE9FE',
+        'tertiary': '#F5B82E',
+        'on-tertiary': '#281900',
+        'tertiary-container': '#4D3200',
+        'on-tertiary-container': '#FFE8B3',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#281900',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'outline': '#3B6B9C',
+        'outline-variant': '#1E3A5F',
+        'shadow': '#000000',
+        'scrim': '#02050D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Blinker"', 'sans-serif'],
+        'headline': ['"Blinker"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Ubuntu Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'ambient-pulse': '2400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'ambient-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'ambient-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Blinker:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[1024px] w-full overflow-x-hidden flex flex-col justify-between bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden">
+      <img src="../../assets/img_2d42dfac9e.jpg" alt="ULTRON command center background" class="w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-background/75"></div>
+    </div>
+
+    <!-- Top Window Bar -->
+    <header class="relative z-20 h-14 px-gutter-lg flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-sm bg-primary-container/60 border border-primary/60 flex items-center justify-center shadow-lg shadow-primary/20">
+          <svg viewBox="0 0 32 32" class="w-6 h-6 text-primary" fill="none" aria-hidden="true"><path d="M7 5L11 5L11 19C11 22 13 24 16 24C19 24 21 22 21 19L21 5L25 5L25 19C25 24.5 21 28 16 28C11 28 7 24.5 7 19L7 5Z" fill="currentColor"></path><path d="M13 8L16 12L19 8" stroke="#B4EBFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </div>
+        <span class="font-display text-title-lg tracking-wider text-on-surface">ULTRON</span>
+      </div>
+      <div class="px-gutter-md py-1 rounded-full bg-surface-container/80 border border-outline-variant/60 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-success"></span>
+        <span class="font-label text-label-md text-success">Zero-Trust Vault Locked</span>
+      </div>
+    </header>
+
+    <!-- Centered Holographic Auth Card -->
+    <main class="relative z-20 flex-1 flex items-center justify-center p-gutter-lg">
+      <section class="w-full max-w-md rounded-xl bg-surface-container/85 backdrop-blur-2xl border border-primary/60 p-gutter-xl shadow-2xl shadow-primary/20 space-y-gutter-lg text-center">
+        <div class="mx-auto w-20 h-20 rounded-full p-1 bg-primary-container/60 border-2 border-primary shadow-lg shadow-primary/30">
+          <img src="../../assets/img_f30c712121.jpg" alt="Alex Vance avatar" class="w-full h-full rounded-full object-cover">
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Commander Alex Vance</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Authenticate to unlock ULTRON Command Center</p>
+        </div>
+        <form class="space-y-gutter-md text-left" onsubmit="return false;">
+          <div>
+            <label class="block font-label text-label-sm text-on-surface-variant mb-1">Command Passkey</label>
+            <input type="password" value="••••••••••••" class="w-full rounded-sm bg-surface-container-low/90 border border-primary/50 px-gutter-md py-2 text-body-md text-on-surface focus:border-primary focus:ring-0">
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:brightness-110 shadow-lg shadow-primary/25">Unlock Command Center</button>
+        </form>
+        <div class="pt-gutter-sm border-t border-outline-variant/50 flex items-center justify-center gap-gutter-md">
+          <button type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-surface-container-high border border-secondary/60 font-label text-label-md text-secondary hover:border-primary"><span class="material-symbols-outlined text-body-lg">fingerprint</span>Windows Hello Biometric</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-20 p-gutter-lg flex items-center justify-center">
+      <div class="px-gutter-xl py-1.5 rounded-full bg-surface-container/80 backdrop-blur-lg border border-primary/50 shadow-lg shadow-primary/20 flex items-center gap-gutter-sm">
+        <span class="w-2 h-2 rounded-full bg-primary"></span>
+        <span class="font-label text-label-md text-on-surface tracking-wider">ULTRON • Think • Command • Achieve</span>
+        <span class="w-2 h-2 rounded-full bg-primary"></span>
+      </div>
+    </footer>
+  </div>
+
+
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href').slice(1);if(h){e.preventDefault();parent.postMessage({ultronNav:h},'*');}});
+</script></body></html>
